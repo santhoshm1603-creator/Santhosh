@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Santhosh M – Design Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --green: #3B6D11; --green-light: #EAF3DE; --green-mid: #639922;
+    --amber: #BA7517; --amber-light: #FAEEDA;
+    --gray-dark: #2C2C2A; --gray-mid: #5F5E5A; --gray-light: #F1EFE8;
+    --white: #fff;
+  }
+  body { font-family: 'DM Sans', sans-serif; background: #f8f6f0; color: var(--gray-dark); }
+
+  .hero {
+    background: var(--gray-dark);
+    padding: 60px 40px 50px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -60px; right: -60px;
+    width: 320px; height: 320px;
+    border-radius: 50%;
+    background: var(--green-mid);
+    opacity: 0.12;
+  }
+  .hero-tag {
+    display: inline-block;
+    background: var(--green-mid);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    color: #fff;
+    line-height: 1.1;
+    margin-bottom: 10px;
+  }
+  .hero h1 span { color: var(--green-mid); }
+  .hero-sub {
+    font-size: 15px;
+    color: #b4b2a9;
+    margin-bottom: 28px;
+    font-weight: 300;
+  }
+  .skills-row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .skill-badge {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.15);
+    color: #d3d1c7;
+    font-size: 12px;
+    padding: 5px 14px;
+    border-radius: 20px;
+  }
+
+  .section { padding: 48px 40px; }
+  .section-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 8px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    color: var(--gray-dark);
+    margin-bottom: 32px;
+  }
+
+  .projects-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .project-card {
+    background: var(--white);
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid #e0ddd5;
+    transition: transform 0.2s;
+  }
+  .project-card:hover { transform: translateY(-3px); }
+  .card-visual {
+    height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .card-visual.green-bg { background: var(--green-light); }
+  .card-visual.amber-bg { background: var(--amber-light); }
+
+  .tractor-wrap svg { width: 120px; height: auto; }
+
+  .web-mock {
+    width: 85%;
+    background: #fff;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  }
+  .mock-bar {
+    background: var(--green);
+    padding: 8px 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .mock-dot { width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,0.4); }
+  .mock-body { padding: 10px; }
+  .mock-hero-strip { background: var(--green-light); height: 36px; border-radius: 4px; margin-bottom: 8px; display: flex; align-items: center; padding: 0 10px; }
+  .mock-hero-text { font-size: 9px; font-weight: 500; color: var(--green); }
+  .mock-cols { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 5px; }
+  .mock-col-box { background: #f5f3ee; border-radius: 4px; height: 28px; }
+
+  .card-info { padding: 18px 20px; }
+  .card-type {
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--green);
+    margin-bottom: 6px;
+  }
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    color: var(--gray-dark);
+    margin-bottom: 4px;
+  }
+  .card-desc { font-size: 13px; color: var(--gray-mid); line-height: 1.5; }
+
+  .about-section { background: var(--gray-dark); }
+  .about-section .section-label { color: var(--green-mid); }
+  .about-section .section-title { color: #fff; }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+  .about-text { font-size: 14px; color: #b4b2a9; line-height: 1.8; font-weight: 300; }
+  .tools-list { display: flex; flex-direction: column; gap: 12px; }
+  .tool-row { display: flex; align-items: center; gap: 12px; }
+  .tool-name { font-size: 13px; color: #d3d1c7; width: 130px; flex-shrink: 0; }
+  .tool-bar-bg { flex: 1; height: 4px; background: rgba(255,255,255,0.1); border-radius: 2px; }
+  .tool-bar-fill { height: 100%; border-radius: 2px; background: var(--green-mid); }
+
+  .contact-section { background: var(--green); padding: 48px 40px; }
+  .contact-section .section-label { color: rgba(255,255,255,0.6); }
+  .contact-section .section-title { color: #fff; margin-bottom: 20px; }
+  .contact-desc { font-size: 14px; color: rgba(255,255,255,0.75); margin-bottom: 28px; line-height: 1.7; }
+  .contact-info { display: flex; flex-direction: column; gap: 10px; }
+  .contact-item { font-size: 15px; color: #fff; font-weight: 500; }
+  .contact-item span { color: rgba(255,255,255,0.65); font-weight: 300; margin-right: 8px; }
+
+  @media (max-width: 600px) {
+    .hero h1 { font-size: 32px; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .about-grid { grid-template-columns: 1fr; }
+    .section { padding: 36px 20px; }
+    .hero { padding: 40px 20px; }
+    .contact-section { padding: 40px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-tag">Design Portfolio</div>
+  <h1>Santhosh <span>M.</span></h1>
+  <p class="hero-sub">Graphic Designer &nbsp;·&nbsp; Visual Brand Specialist &nbsp;·&nbsp; Karur, Tamil Nadu</p>
+  <div class="skills-row">
+    <span class="skill-badge">Adobe Photoshop</span>
+    <span class="skill-badge">Adobe Illustrator</span>
+    <span class="skill-badge">Logo Design</span>
+    <span class="skill-badge">Web Design</span>
+    <span class="skill-badge">Brand Identity</span>
+  </div>
+</div>
+
+<div class="section" style="background:#f8f6f0;">
+  <div class="section-label">Selected Work</div>
+  <div class="section-title">Featured Projects</div>
+  <div class="projects-grid">
+
+    <div class="project-card">
+      <div class="card-visual green-bg">
+        <div class="tractor-wrap">
+          <svg viewBox="0 0 160 100" xmlns="http://www.w3.org/2000/svg">
+            <line x1="10" y1="85" x2="150" y2="85" stroke="#3B6D11" stroke-width="2"/>
+            <rect x="55" y="42" width="60" height="35" rx="4" fill="#3B6D11"/>
+            <rect x="80" y="28" width="32" height="22" rx="3" fill="#27500A"/>
+            <rect x="83" y="31" width="26" height="14" rx="2" fill="#9FE1CB"/>
+            <rect x="108" y="18" width="5" height="16" rx="2" fill="#444441"/>
+            <ellipse cx="110" cy="17" rx="4" ry="3" fill="#5F5E5A"/>
+            <rect x="30" y="50" width="30" height="22" rx="3" fill="#3B6D11"/>
+            <circle cx="95" cy="78" r="18" fill="#27500A" stroke="#173404" stroke-width="2"/>
+            <circle cx="95" cy="78" r="11" fill="#3B6D11"/>
+            <circle cx="95" cy="78" r="4" fill="#9FE1CB"/>
+            <line x1="95" y1="60" x2="95" y2="96" stroke="#173404" stroke-width="1.5"/>
+            <line x1="77" y1="78" x2="113" y2="78" stroke="#173404" stroke-width="1.5"/>
+            <line x1="82" y1="65" x2="108" y2="91" stroke="#173404" stroke-width="1.2"/>
+            <line x1="108" y1="65" x2="82" y2="91" stroke="#173404" stroke-width="1.2"/>
+            <circle cx="42" cy="80" r="11" fill="#27500A" stroke="#173404" stroke-width="1.5"/>
+            <circle cx="42" cy="80" r="6" fill="#3B6D11"/>
+            <circle cx="42" cy="80" r="2.5" fill="#9FE1CB"/>
+            <ellipse cx="31" cy="56" rx="5" ry="4" fill="#FAC775"/>
+            <text x="80" y="98" text-anchor="middle" font-family="sans-serif" font-size="7" font-weight="700" fill="#3B6D11" letter-spacing="1">SONALIKA</text>
+          </svg>
+        </div>
+      </div>
+      <div class="card-info">
+        <div class="card-type">Logo Design</div>
+        <div class="card-title">Sonalika Tractors</div>
+        <div class="card-desc">Sri Bhavanya Tractors, Karur — Dealership brand identity designed using Adobe Illustrator.</div>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="card-visual amber-bg">
+        <div class="web-mock">
+          <div class="mock-bar">
+            <div class="mock-dot"></div>
+            <div class="mock-dot"></div>
+            <div class="mock-dot"></div>
+            <span style="font-size:8px; color:rgba(255,255,255,0.7); margin-left:6px;">sribhavanyatractors.com</span>
+          </div>
+          <div class="mock-body">
+            <div class="mock-hero-strip">
+              <span class="mock-hero-text">Sri Bhavanya Tractors – Karur's Trusted Sonalika Dealer</span>
+            </div>
+            <div class="mock-cols">
+              <div class="mock-col-box" style="background:#c0dd97;"></div>
+              <div class="mock-col-box"></div>
+              <div class="mock-col-box"></div>
+            </div>
+            <div style="margin-top:6px; display:flex; gap:5px;">
+              <div style="flex:2; height:18px; background:#f5f3ee; border-radius:3px;"></div>
+              <div style="flex:1; height:18px; background:#3B6D11; border-radius:3px;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card-info">
+        <div class="card-type">Web Design</div>
+        <div class="card-title">Sri Bhavanya Tractors</div>
+        <div class="card-desc">Business website for the dealership — product showcase, contact, and service sections. Designed in Photoshop.</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="section about-section">
+  <div class="section-label">About Me</div>
+  <div class="section-title">Skills & Tools</div>
+  <div class="about-grid">
+    <div class="about-text">
+      I'm Santhosh M, a graphic and web designer based in Tamil Nadu. I specialize in creating bold visual identities and clean business websites for local and regional brands. My work bridges traditional brand values with modern design aesthetics.
+    </div>
+    <div class="tools-list">
+      <div class="tool-row">
+        <span class="tool-name">Adobe Photoshop</span>
+        <div class="tool-bar-bg"><div class="tool-bar-fill" style="width:92%;"></div></div>
+      </div>
+      <div class="tool-row">
+        <span class="tool-name">Adobe Illustrator</span>
+        <div class="tool-bar-bg"><div class="tool-bar-fill" style="width:88%;"></div></div>
+      </div>
+      <div class="tool-row">
+        <span class="tool-name">Logo Design</span>
+        <div class="tool-bar-bg"><div class="tool-bar-fill" style="width:85%;"></div></div>
+      </div>
+      <div class="tool-row">
+        <span class="tool-name">Web Design</span>
+        <div class="tool-bar-bg"><div class="tool-bar-fill" style="width:78%;"></div></div>
+      </div>
+      <div class="tool-row">
+        <span class="tool-name">Brand Identity</span>
+        <div class="tool-bar-bg"><div class="tool-bar-fill" style="width:80%;"></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="contact-section">
+  <div class="section-label">Get In Touch</div>
+  <div class="section-title">Let's work together</div>
+  <div class="contact-desc">Looking for a designer who understands local brands and delivers professional results? I'm available for freelance projects.</div>
+  <div class="contact-info">
+    <div class="contact-item"><span>Location</span>Karur, Tamil Nadu</div>
+    <div class="contact-item"><span>Available for</span>Freelance &amp; Full-time</div>
+  </div>
+</div>
+
+</body>
+</html>
